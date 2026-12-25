@@ -18,11 +18,12 @@ npm run dev
 ## GitHub → Cloudflare Pages 배포 가이드
 1. 이 저장소를 GitHub 레포지토리에 푸시합니다.
 2. Cloudflare 대시보드 → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**을 선택하고 저장소를 연결합니다.
-3. 빌드 설정:
+3. 빌드 설정 (비워 두면 `/src/main.tsx` 원본이 그대로 서빙되어 `application/octet-stream` 흰 화면 오류가 발생합니다):
    - **Framework preset**: `Vite`
    - **Build command**: `npm run build`
    - **Build output directory**: `dist`
-4. 배포 완료 후 `public/robots.txt`, `public/sitemap.xml`의 도메인 주소를 실제 운영 도메인으로 교체하세요.
+4. `public/_headers` 파일로 `/assets/*.js`, `*.css`의 MIME 타입을 고정해 두었으며, Cloudflare Pages는 `404.html`이 없으면 SPA 라우팅을 기본 지원하므로 `_redirects`는 사용하지 않습니다.
+5. 배포 완료 후 `public/robots.txt`, `public/sitemap.xml`의 도메인 주소를 실제 운영 도메인으로 교체하세요.
 
 ## Google AdSense 품질 가이드 반영 사항 및 연동 절차
 구글 애드센스 공식 가이드("고품질 사이트를 만들기 위한 도움말" 1부·2부)의 권장 기준을 구조에 반영했습니다.
