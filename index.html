@@ -6,11 +6,11 @@
     <title>TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기</title>
     <meta
       name="description"
-      content="무료 색상 팔레트 생성기와 CSS 그라데이션 편집기. 조화로운 컬러 조합을 만들고 HEX·RGB·HSL·Tailwind 코드로 즉시 복사하세요. 다크모드와 WCAG 명도 대비 검사를 지원합니다."
+      content="무료 색상 팔레트 생성기, CSS 그라데이션 편집기, WCAG 명도 대비 검사기. 빌드 없이 동작하는 빠른 웹 도구로 HEX·RGB·HSL·OKLCH·Tailwind 코드를 즉시 복사하세요."
     />
     <meta
       name="keywords"
-      content="색상 팔레트 생성기, CSS 그라데이션 생성기, 컬러 조합, HEX 코드 복사, Tailwind 색상, 명도 대비 검사, 웹디자인 도구"
+      content="색상 팔레트 생성기, CSS 그라데이션 생성기, WCAG 명도 대비 검사기, 컬러 조합, HEX 코드 복사, Tailwind 색상, 웹디자인 도구"
     />
     <meta name="robots" content="index, follow" />
     <meta name="theme-color" content="#f7f7f5" id="theme-color-meta" />
@@ -22,7 +22,7 @@
     <meta property="og:title" content="TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기" />
     <meta
       property="og:description"
-      content="디자이너와 개발자를 위한 무료 색상 팔레트·CSS 그라데이션 스튜디오. 원클릭 클립보드 복사, 명도 대비 분석, PNG 저장을 지원합니다."
+      content="디자이너와 개발자를 위한 무료 색상 팔레트·CSS 그라데이션·명도 대비 스튜디오. 다크모드와 원클릭 클립보드 복사를 지원합니다."
     />
 
     <!-- Twitter / X Cards -->
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기" />
     <meta
       name="twitter:description"
-      content="조화로운 색상 팔레트와 CSS 그라데이션을 생성하고 한 번의 클릭으로 코드 복사 및 이미지 저장을 진행하세요."
+      content="조화로운 색상 팔레트와 CSS 그라데이션을 생성하고 한 번의 클릭으로 코드 복사 및 PNG 저장을 진행하세요."
     />
 
     <!-- Fonts: Plus Jakarta Sans + Noto Sans KR + JetBrains Mono -->
@@ -41,7 +41,10 @@
       rel="stylesheet"
     />
 
-    <!-- Prevent theme flash before hydration -->
+    <!-- Pure static stylesheet (no build step required) -->
+    <link rel="stylesheet" href="./style.css" />
+
+    <!-- Prevent theme flash before paint -->
     <script>
       (function () {
         try {
@@ -67,7 +70,7 @@
         "applicationCategory": "DesignApplication",
         "operatingSystem": "All",
         "inLanguage": "ko",
-        "description": "디자이너와 프론트엔드 개발자를 위한 무료 웹 기반 색상 팔레트 및 CSS 그라데이션 생성기. WCAG 명도 대비 확인, 색각 이상 시뮬레이션, 다양한 코드 포맷 클립보드 복사를 제공합니다.",
+        "description": "디자이너와 프론트엔드 개발자를 위한 무료 웹 기반 색상 팔레트, CSS 그라데이션, WCAG 명도 대비 검사기.",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -87,7 +90,7 @@
             "name": "생성한 색상 팔레트와 CSS 그라데이션은 상업적으로 사용할 수 있나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "네. TintGrid에서 생성하거나 조합한 모든 색상 값과 CSS 코드는 개인 프로젝트는 물론 상업용 웹사이트, 앱, 브랜드 디자인에 별도 출처 표기 없이 자유롭게 사용할 수 있습니다."
+              "text": "네. TintGrid에서 생성하거나 편집한 모든 색상 값과 CSS 코드는 개인 프로젝트는 물론 상업용 웹사이트, 앱, 브랜드 디자인에 별도 출처 표기 없이 자유롭게 사용할 수 있습니다."
             }
           },
           {
@@ -95,7 +98,7 @@
             "name": "저장한 팔레트와 그라데이션 데이터는 어디에 보관되나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "모든 저장 데이터는 외부 서버가 아닌 사용자 브라우저의 로컬 스토리지에만 보관됩니다. 기기를 옮기거나 브라우저 데이터를 초기화하기 전 JSON 백업 기능으로 내려받을 수 있습니다."
+              "text": "모든 저장 데이터는 외부 서버가 아닌 사용자 브라우저의 로컬 스토리지에만 보관됩니다. 기기를 옮기기 전 JSON 백업 기능으로 내려받을 수 있습니다."
             }
           },
           {
@@ -111,15 +114,135 @@
             "name": "CSS 그라데이션의 색 띠(밴딩) 현상은 어떻게 줄이나요?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "명도 차이가 큰 두 색상 사이에 중간 톤 스톱을 추가하거나 미세한 노이즈(그레인) 오버레이를 섞고, 가능하면 색상 공간을 부드럽게 보간하는 방식을 사용하면 밴딩 현상을 크게 완화할 수 있습니다."
+              "text": "두 색상 사이에 중간 톤 스톱을 추가하거나 대각선 각도를 사용하고, 미세한 노이즈(그레인) 오버레이를 섞으면 밴딩 현상을 크게 완화할 수 있습니다."
             }
           }
         ]
       }
     </script>
   </head>
-  <body class="bg-[#F7F7F5] text-[#17181B] dark:bg-[#111214] dark:text-[#F2F3F5] antialiased selection:bg-[#17181B] selection:text-white dark:selection:bg-[#F2F3F5] dark:selection:text-[#111214]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="top" class="app-shell">
+      <header class="site-header">
+        <div class="header-inner">
+          <a href="#palette" class="brand" data-nav="palette">TintGrid</a>
+
+          <nav class="main-nav" aria-label="주요 메뉴">
+            <a href="#palette" class="nav-link" data-nav="palette">팔레트</a>
+            <a href="#gradient" class="nav-link" data-nav="gradient">그라데이션</a>
+            <a href="#contrast" class="nav-link" data-nav="contrast">명도 대비</a>
+            <a href="#guide" class="nav-link" data-nav="guide">컬러 가이드</a>
+            <a href="#saved" class="nav-link" data-nav="saved" id="nav-saved-link">저장함</a>
+          </nav>
+
+          <div class="header-actions">
+            <button
+              type="button"
+              id="theme-toggle"
+              class="btn btn-surface btn-sm"
+              aria-label="테마 전환"
+            ></button>
+            <button
+              type="button"
+              id="mobile-menu-toggle"
+              class="btn btn-surface btn-icon mobile-only"
+              aria-label="메뉴 열기"
+              aria-expanded="false"
+            ></button>
+          </div>
+        </div>
+
+        <nav id="mobile-nav" class="mobile-nav hidden" aria-label="모바일 메뉴">
+          <a href="#palette" class="mobile-nav-link" data-nav="palette">팔레트</a>
+          <a href="#gradient" class="mobile-nav-link" data-nav="gradient">그라데이션</a>
+          <a href="#contrast" class="mobile-nav-link" data-nav="contrast">명도 대비</a>
+          <a href="#guide" class="mobile-nav-link" data-nav="guide">컬러 가이드</a>
+          <a href="#saved" class="mobile-nav-link" data-nav="saved" id="mobile-saved-link">저장함</a>
+        </nav>
+      </header>
+
+      <main class="container main-content" id="main-content">
+        <!-- Dynamic heading rendered by app.js, with SEO fallback text -->
+        <section class="page-head" id="page-head">
+          <nav class="breadcrumb hidden" id="breadcrumb" aria-label="현재 위치">
+            <a href="#palette" data-nav="palette">홈</a>
+            <span aria-hidden="true">/</span>
+            <span id="breadcrumb-current"></span>
+          </nav>
+          <h1 id="page-title">색상 팔레트 생성기</h1>
+          <p id="page-subtitle" class="page-subtitle">
+            조화 규칙과 기준색으로 컬러 조합을 설계하고 HEX · RGB · HSL · OKLCH · Tailwind 코드로 즉시 복사하세요.
+          </p>
+        </section>
+
+        <!-- Tool & Content Mount Container -->
+        <div id="view-root">
+          <noscript>
+            <div class="card card-pad">
+              <p>TintGrid의 인터랙티브 색상 도구를 사용하려면 브라우저에서 JavaScript를 활성화해 주세요.</p>
+            </div>
+          </noscript>
+        </div>
+
+        <!-- Policy-guarded AdSense mount (stays hidden until client/slot configured) -->
+        <aside id="ad-slot-below" class="ad-slot hidden" aria-label="광고"></aside>
+
+        <!-- Home editorial index & FAQ mount -->
+        <div id="home-editorial"></div>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <a href="#palette" class="brand" data-nav="palette">TintGrid</a>
+            <p class="footer-desc">
+              디자이너와 프론트엔드 개발자를 위한 무료 색상 팔레트, CSS 그라데이션, 웹 접근성 명도 대비 스튜디오.
+            </p>
+            <p class="footer-copy">© 2026 TintGrid</p>
+          </div>
+
+          <nav class="footer-col" aria-label="주요 도구">
+            <p class="footer-heading">도구 및 가이드</p>
+            <ul>
+              <li><a href="#palette" data-nav="palette">색상 팔레트 생성기</a></li>
+              <li><a href="#gradient" data-nav="gradient">CSS 그라데이션 생성기</a></li>
+              <li><a href="#contrast" data-nav="contrast">WCAG 명도 대비 검사기</a></li>
+              <li><a href="#guide" data-nav="guide">실무 컬러 가이드</a></li>
+            </ul>
+          </nav>
+
+          <nav class="footer-col" aria-label="사이트 정보">
+            <p class="footer-heading">안내 및 정책</p>
+            <ul>
+              <li><button type="button" class="footer-link-btn" data-legal="about">서비스 소개</button></li>
+              <li><button type="button" class="footer-link-btn" data-legal="privacy">개인정보처리방침</button></li>
+              <li><button type="button" class="footer-link-btn" data-legal="terms">이용약관</button></li>
+            </ul>
+          </nav>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Legal / Info Modal -->
+    <div id="legal-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-panel">
+        <div class="modal-head">
+          <h2 id="modal-title"></h2>
+          <button type="button" id="modal-close" class="btn-ghost-icon" aria-label="창 닫기"></button>
+        </div>
+        <div id="modal-body" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast hidden" role="status" aria-live="polite">
+      <div class="toast-inner">
+        <span id="toast-icon"></span>
+        <span id="toast-text"></span>
+      </div>
+    </div>
+
+    <!-- Pure browser JavaScript entry point (no main.tsx, no npm build needed) -->
+    <script src="./app.js" defer></script>
   </body>
 </html>
