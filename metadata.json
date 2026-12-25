@@ -1,0 +1,6 @@
+{
+  "name": "TintGrid - 색상 팔레트 & CSS 그라데이션 생성기",
+  "description": "디자이너와 개발자를 위한 무료 색상 팔레트 및 CSS 그라데이션 생성기. 다크모드 지원, WCAG 명도 대비 검사, 원클릭 클립보드 복사 및 PNG 내보내기를 제공합니다.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

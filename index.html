@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기</title>
+    <meta
+      name="description"
+      content="무료 색상 팔레트 생성기와 CSS 그라데이션 편집기. 조화로운 컬러 조합을 만들고 HEX·RGB·HSL·Tailwind 코드로 즉시 복사하세요. 다크모드와 WCAG 명도 대비 검사를 지원합니다."
+    />
+    <meta
+      name="keywords"
+      content="색상 팔레트 생성기, CSS 그라데이션 생성기, 컬러 조합, HEX 코드 복사, Tailwind 색상, 명도 대비 검사, 웹디자인 도구"
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#f7f7f5" id="theme-color-meta" />
+
+    <!-- OpenGraph / Social Cards -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content="TintGrid" />
+    <meta property="og:title" content="TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기" />
+    <meta
+      property="og:description"
+      content="디자이너와 개발자를 위한 무료 색상 팔레트·CSS 그라데이션 스튜디오. 원클릭 클립보드 복사, 명도 대비 분석, PNG 저장을 지원합니다."
+    />
+
+    <!-- Twitter / X Cards -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="TintGrid – 색상 팔레트 &amp; CSS 그라데이션 생성기" />
+    <meta
+      name="twitter:description"
+      content="조화로운 색상 팔레트와 CSS 그라데이션을 생성하고 한 번의 클릭으로 코드 복사 및 이미지 저장을 진행하세요."
+    />
+
+    <!-- Fonts: Plus Jakarta Sans + Noto Sans KR + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Prevent theme flash before hydration -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('tintgrid-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved ? saved === 'dark' : prefersDark;
+          if (isDark) {
+            document.documentElement.classList.add('dark');
+            var meta = document.getElementById('theme-color-meta');
+            if (meta) meta.setAttribute('content', '#111214');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Schema.org Structured Data: WebApplication -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "TintGrid",
+        "alternateName": "TintGrid 색상 팔레트 & CSS 그라데이션 생성기",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko",
+        "description": "디자이너와 프론트엔드 개발자를 위한 무료 웹 기반 색상 팔레트 및 CSS 그라데이션 생성기. WCAG 명도 대비 확인, 색각 이상 시뮬레이션, 다양한 코드 포맷 클립보드 복사를 제공합니다.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      }
+    </script>
+
+    <!-- Schema.org Structured Data: FAQPage -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "생성한 색상 팔레트와 CSS 그라데이션은 상업적으로 사용할 수 있나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "네. TintGrid에서 생성하거나 조합한 모든 색상 값과 CSS 코드는 개인 프로젝트는 물론 상업용 웹사이트, 앱, 브랜드 디자인에 별도 출처 표기 없이 자유롭게 사용할 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "저장한 팔레트와 그라데이션 데이터는 어디에 보관되나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "모든 저장 데이터는 외부 서버가 아닌 사용자 브라우저의 로컬 스토리지에만 보관됩니다. 기기를 옮기거나 브라우저 데이터를 초기화하기 전 JSON 백업 기능으로 내려받을 수 있습니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "WCAG 명도 대비 기준 AA와 AAA는 어떤 차이인가요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "일반 텍스트 기준 AA 등급은 최소 4.5:1, AAA 등급은 7.0:1 이상의 명도 대비를 요구합니다. 18pt 이상의 큰 제목이나 굵은 14pt 이상 텍스트는 AA 3.0:1, AAA 4.5:1이 기준입니다."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "CSS 그라데이션의 색 띠(밴딩) 현상은 어떻게 줄이나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "명도 차이가 큰 두 색상 사이에 중간 톤 스톱을 추가하거나 미세한 노이즈(그레인) 오버레이를 섞고, 가능하면 색상 공간을 부드럽게 보간하는 방식을 사용하면 밴딩 현상을 크게 완화할 수 있습니다."
+            }
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-[#F7F7F5] text-[#17181B] dark:bg-[#111214] dark:text-[#F2F3F5] antialiased selection:bg-[#17181B] selection:text-white dark:selection:bg-[#F2F3F5] dark:selection:text-[#111214]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
