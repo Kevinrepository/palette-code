@@ -7,7 +7,7 @@
    * 저장함(#saved) 페이지에는 정책상 광고가 노출되지 않습니다.
    */
   const ADSENSE_CONFIG = {
-    client: '', // 예: 'ca-pub-XXXXXXXXXXXXXXXX'
+    client: 'ca-pub-7939800223486486',
     slotBelowStudio: '',
   };
 
