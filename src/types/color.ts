@@ -64,6 +64,8 @@ export interface HSL {
   l: number;
 }
 
-export type MainTab = 'palette' | 'gradient' | 'saved';
+export type AppRoute = 'palette' | 'gradient' | 'contrast' | 'guide' | 'saved' | 'notfound';
+
+export type MainTab = Exclude<AppRoute, 'notfound'>;
 
 export type LegalModalType = 'privacy' | 'terms' | 'about' | null;

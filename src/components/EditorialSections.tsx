@@ -1,76 +1,82 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { FAQ_ITEMS, GUIDE_ARTICLES } from '../data/editorial';
+import { MainTab } from '../types/color';
 
-export function EditorialSections() {
+interface EditorialSectionsProps {
+  onNavigate: (route: MainTab, anchorId?: string) => void;
+}
+
+export function EditorialSections({ onNavigate }: EditorialSectionsProps) {
   const [openFaqId, setOpenFaqId] = useState<string | null>(FAQ_ITEMS[0].id);
 
   return (
     <div className="space-y-20">
-      {/* Color Design Guide Section (Essential original value content for SEO & AdSense) */}
+      {/* Concise Guide Index (avoids duplicate full text with /guide) */}
       <section
         id="color-guide"
         aria-labelledby="color-guide-heading"
         className="pt-16 border-t border-neutral-200 dark:border-neutral-800 scroll-mt-20"
       >
-        <div className="max-w-2xl mb-10">
-          <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-2">
-            실무 컬러 가이드
-          </p>
-          <h2
-            id="color-guide-heading"
-            className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#17181B] dark:text-[#F2F3F5]"
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="max-w-2xl">
+            <p className="text-xs font-medium text-neutral-500 dark:text-neutral-400 mb-2">
+              실무 컬러 가이드
+            </p>
+            <h2
+              id="color-guide-heading"
+              className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#17181B] dark:text-[#F2F3F5]"
+            >
+              색상 선택부터 CSS 적용까지, 핵심 원칙 모아보기
+            </h2>
+          </div>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('guide')}
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#17181B] dark:text-[#F2F3F5] border-b border-[#17181B] dark:border-[#F2F3F5] pb-0.5 hover:opacity-75 transition-opacity self-start sm:self-auto shrink-0 cursor-pointer"
           >
-            보기 편하고 일관된 웹 색상을 설계하는 4가지 기준
-          </h2>
-          <p className="text-sm sm:text-[15px] leading-relaxed text-neutral-600 dark:text-neutral-400 mt-3">
-            아름다운 팔레트를 고르는 것만큼 중요한 것은 실제 인터페이스에서의 비율과 가독성입니다. 프론트엔드 개발과 UI 디자인 현장에서 바로 활용할 수 있는 핵심 원칙을 정리했습니다.
-          </p>
+            <span>전체 가이드 읽기</span>
+            <ArrowRight className="w-4 h-4" aria-hidden="true" />
+          </button>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {GUIDE_ARTICLES.map((article) => (
-            <article key={article.id} className="space-y-3">
-              <div className="flex items-baseline gap-3">
-                <span className="font-mono text-xs font-semibold text-neutral-400 dark:text-neutral-500 tabular-nums">
-                  {article.number}.
-                </span>
-                <h3 className="font-display text-lg font-bold text-[#17181B] dark:text-[#F2F3F5]">
+            <button
+              key={article.id}
+              type="button"
+              onClick={() => onNavigate('guide', article.id)}
+              className="text-left p-5 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-[#1B1D22] hover:border-neutral-400 dark:hover:border-neutral-600 transition-colors flex flex-col justify-between gap-4 cursor-pointer group"
+            >
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+                  <span className="font-mono tabular-nums">{article.number}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.categoryLabel}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{article.readingTime}</span>
+                </div>
+                <h3 className="font-display text-base font-bold text-[#17181B] dark:text-[#F2F3F5] leading-snug group-hover:underline underline-offset-4">
                   {article.title}
                 </h3>
-              </div>
-              <p className="text-sm font-medium text-neutral-700 dark:text-neutral-300 leading-relaxed">
-                {article.summary}
-              </p>
-              <div className="space-y-2.5 text-sm leading-relaxed text-neutral-600 dark:text-neutral-400">
-                {article.body.map((paragraph, idx) => (
-                  <p key={idx}>{paragraph}</p>
-                ))}
+                <p className="text-xs sm:text-sm leading-relaxed text-neutral-600 dark:text-neutral-400 line-clamp-3">
+                  {article.summary}
+                </p>
               </div>
 
               {article.swatches && (
-                <div className="pt-2 flex items-center gap-4">
-                  <div className="flex h-7 w-28 rounded-md overflow-hidden border border-neutral-200 dark:border-neutral-700 shrink-0">
-                    {article.swatches.map((hex) => (
-                      <span
-                        key={hex}
-                        className="flex-1 h-full"
-                        style={{ backgroundColor: hex }}
-                      />
-                    ))}
-                  </div>
-                  <span className="font-mono text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
-                    {article.swatches.join(' · ')}
-                  </span>
+                <div className="flex h-4 w-20 rounded overflow-hidden border border-neutral-200 dark:border-neutral-700">
+                  {article.swatches.map((hex) => (
+                    <span
+                      key={hex}
+                      className="flex-1 h-full"
+                      style={{ backgroundColor: hex }}
+                    />
+                  ))}
                 </div>
               )}
-
-              {article.codeSample && (
-                <pre className="mt-2 p-3.5 rounded-lg bg-white dark:bg-[#1B1D22] border border-neutral-200 dark:border-neutral-800 font-mono text-xs leading-relaxed text-[#17181B] dark:text-[#E5E7EB] overflow-x-auto">
-                  <code>{article.codeSample}</code>
-                </pre>
-              )}
-            </article>
+            </button>
           ))}
         </div>
       </section>
